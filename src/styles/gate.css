@@ -1,3 +1,4 @@
+html.lock,html.lock body{overflow:hidden}
 #gate{position:fixed;inset:0;z-index:50;cursor:pointer;background:var(--bg)}
 .door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 2.1s cubic-bezier(.76,0,.24,1)}
 .door i{position:absolute;top:0;width:200%;height:100%;background:var(--i1) center/cover}

@@ -1,4 +1,5 @@
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+.pg{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
 body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:hidden}
 .dv{font-family:"Tiro Devanagari Hindi",serif}.sc{font-family:"Pinyon Script",cursive;font-weight:400;margin:0}
 .lb{font:600 .68rem Cinzel,Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}

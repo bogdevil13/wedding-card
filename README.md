@@ -28,9 +28,9 @@ Open `dist/index.html` in a browser, or serve it: `python3 -m http.server -d dis
 src/
   index.html              page shell: <head>, and the include order for everything below
   pages/                  top-level screens (future #routes)
-    home.html             hero: names, invitation lines, date, countdown   (id="top")
+    home.html             hero: names, invitation lines, date, countdown   (id="home")
     welcome.html          "Welcome to our story" blessing section
-    itinerary.html        "Page by Page" day tiles + card rail             (id="plan")
+    itinerary.html        mount point for one page per function           (id="pages")
   partials/
     svg-sprites.html      shared SVG symbols: monogram (#mono), divider (#dvd), petal (#pt)
     gate.html             opening palace doors + monogram
@@ -68,22 +68,17 @@ src/
 - **Dates, days, functions:** `src/scripts/content.js`
   - `TARGET` – countdown target (`2027-01-30T10:00:00+05:30`).
   - `DAYS` – two days `{ t: title, m: mood line, e: [events] }`. Each event: `n` name, `s` subtitle, `tm` time, `v` venue (optional), `h` medallion colour, `l` four welcome lines.
-  - `DV` – Devanagari medallion words (event order). `WD` – calendar tile labels.
+  - `DV` – Devanagari medallion words (event order).
 - **Hero / welcome copy:** `src/pages/home.html`, `src/pages/welcome.html`.
 - **Images:** replace a file in `src/assets/images/` (keep it ~760px wide, compressed JPEG), or point a variable in `tokens.css` at a new file.
 - **Adding photos:** drop them in `src/assets/images/` and use `<img src="../assets/images/x.jpg">` from a page; the build embeds them. Large media (videos) bloat the single file; the build flags assets over 2 MB.
 - Keep the `<meta name="claude:search">` description in `src/index.html` accurate.
 
-## Future: #hash-addressable pages
+## Pages and #hash routes
 
-Structure is ready for it; nothing implemented yet. Plan:
-
-1. Every file in `src/pages/` gets a stable root `id` (`home`/`top`, `welcome`, `itinerary`/`plan`). `welcome.html` has none yet.
-2. Router in `src/scripts/navigation.js`: on load and `hashchange`, show or scroll to the matching page; the logo button sets `location.hash = "#home"`.
-3. Deep links should skip (or auto-open) the gate in `gate.js`.
-4. Optional sub-routes for the itinerary, e.g. `#day-1`, `#day-2`, driving `show(k)` in `itinerary.js`.
-
-Hash routes need no server, so the output stays one HTML file.
+Every `.pg` element is one full-screen page with an `id`; the document scroll-snaps page by page (`base.css`).
+Pages: `#home`, `#welcome`, then one per function, id = slug of its name (`#ganesh-pooja`, `#turmeric-tales`, `#mandap-mamera`, `#bollywood-night`, `#the-ring-affair`, `#the-baraat`, `#vow-wow`, `#vibe-after-vows`).
+`navigation.js` keeps the URL hash in sync with the page in view, scrolls on `hashchange`, and skips the gate for any valid hash. No hash (`index.html`) = closed gate with scrolling locked; opening it goes to `#home`, and Back returns to the gate.
 
 ## Design
 

@@ -1,5 +1,5 @@
 .hero,.bless{position:relative;display:grid;place-items:center;text-align:center;overflow:hidden}
-.hero{min-height:max(100svh,900px);padding:90px 18px 170px}.bless{min-height:92svh;padding:100px 24px}
+.hero{padding:80px 18px 90px}.bless{padding:90px 24px}
 .bg{position:absolute;inset:0;background:center bottom/cover;animation:kb 40s ease-in-out infinite alternate}
 .hero .bg{background-image:var(--i2)}.bless .bg{background-image:var(--i3);background-position:center}
 .hero::after,.bless::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 44% at 50% 46%,rgba(var(--cr),.95) 40%,rgba(var(--cr),0) 100%)}

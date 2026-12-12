@@ -13,4 +13,4 @@ const DAYS=[
 {n:"Vibe After Vows",s:"Reception",tm:"8:30 PM",i:"🥂",h:"#e3dcc0",l:["The vows are done, the newlyweds are ready to celebrate!","Toast with us, feast with us and dance under the stars.","A night of laughter, good food and memories to treasure.","Let’s end the celebrations on a magical, happy and unforgettable note."]}]}];
 
 // ===============================================
-const DV=["गणेश पूजा","हल्दी","मंडप · मामेरा","संगीत","सगाई","बारात","लग्न · फेरे","स्वागत"],WD=[["30","Saturday"],["31","Sunday"]];
+const DV=["गणेश पूजा","हल्दी","मंडप · मामेरा","संगीत","सगाई","बारात","लग्न · फेरे","स्वागत"];

@@ -43,7 +43,7 @@ a) Gate: full-screen. Lotus-arch image is split into two door halves; centered S
 b) Fixed nav: small logo button (scrolls to top = home) and a "MUSIC OFF/ON" pill toggle.
 c) Hero: jasmine/diya image with slow Ken Burns zoom, cream radial overlay, shimmering gradient names "Ram & Medha", invitation lines, gold diamond divider, date "30th & 31st JANUARY 2027", live countdown (Days/Hours/Mins/Secs) in arch-shaped tiles. Elements fade in sequentially after doors open.
 d) Welcome section: Ganesh/Om watercolour background with "With love in our hearts and blessings all around..." copy.
-e) Itinerary ("Page by Page"): two calendar tiles (30 Saturday, 31 Sunday) switch the day with a slide/turn animation. Below, a horizontal scroll-snap carousel of arched "storybook page" cards (Day 1 on lotus-arch background, Day 2 on maroon chiffon background). Each card: pastel arch medallion with a large Devanagari title word, time, script title, subtitle, divider, four italic welcome lines, venue line. Text fades in as each card scrolls into view. Prev/next buttons and page dots.
+e) Itinerary: one full-screen, scroll-snapped, #hash-addressable page per function, each an arched "storybook page" card (Day 1 on lotus-arch background, Day 2 on maroon chiffon background). Each card: pastel arch medallion with a large Devanagari title word, time, script title, subtitle, divider, four italic welcome lines, venue line. Text fades in as each card scrolls into view.
 f) Footer sign-off.
 Global ambience: about 20 falling petals (gradient, rotating), about 22 twinkling gold sparkles. prefers-reduced-motion disables animations.
 Music: Web Audio API soft drone (130.8 Hz + 196 Hz) plus random pentatonic bell notes, low gain 0.05, starts only when the user toggles it.
@@ -53,7 +53,7 @@ In the <script> block, between "// ===== EDIT HERE" and "// ====":
 - TARGET = "2027-01-30T10:00:00+05:30" (countdown target).
 - DAYS = array of two days {t: day title, m: mood line, e: [events]}.
 - Each event: n (name), s (subtitle), tm (time), v (venue, optional), i (old emoji, now unused), h (pastel accent colour for medallion), l (array of four welcome lines).
-- Devanagari medallion words are a separate array DV (in event order) and calendar tile labels are WD.
+- Devanagari medallion words are a separate array DV (in event order).
 Hero/welcome copy is plain HTML in the body.
 
 7. CONTENT (EVENTS)
