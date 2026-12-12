@@ -73,7 +73,7 @@ Only Ganesh Pooja has a venue; others show "Venue to be shared soon". Each has f
 - v2 was not visually verified in a browser (no screenshot or render check was run). Check logo layout (letters vs. lotus overlap), hero text fit on small phones (around 360px width), and card heights.
 - Logo is an SVG recreation, not the client's sample artwork.
 - No custom per-function illustrations (only Devanagari medallions); no mandap-reveal or true parallax; no diya/bell animations yet.
-- Music is synthesized, not a real instrumental track.
+- Music is src/assets/music/sample1.mp3 (sample track, embedded in the page).
 - No client photos or videos integrated yet (needs an easy slot, e.g. a gallery or hero media block).
 - Remaining venues unknown. Client name spelling/dates are as supplied.
 - Mobile-first but only reasoned about, not tested.
@@ -90,4 +90,4 @@ Only Ganesh Pooja has a venue; others show "Venue to be shared soon". Each has f
 3. Add real venues and any extra functions.
 4. Add photo/video gallery slot and per-function illustrations (lotus, diya, dhol, rings, horse, fire, glasses).
 5. Add subtle parallax, a mandap reveal and diya/bell micro-animations.
-6. Swap synth music for a licensed instrumental file if the client supplies one.
+6. Replace sample1.mp3 with the final licensed instrumental track.

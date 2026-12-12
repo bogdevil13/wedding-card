@@ -10,3 +10,4 @@
 .cd{display:flex;gap:9px;justify-content:center;margin-top:16px}
 .cd div{width:66px;padding:9px 0 7px;border:1px solid var(--gold);border-radius:33px 33px 8px 8px;background:rgba(255,251,242,.9)}
 .cd b{display:block;font-size:1.7rem;line-height:1.1;color:var(--mar)}.cd span{font:.5rem Cinzel,serif;letter-spacing:.2em;color:var(--gold)}
+@media(max-height:740px){.hero{padding:70px 18px 40px}.names{font-size:clamp(3.2rem,15vw,5rem)}.hero .dvd{margin:8px auto}.cd{margin-top:10px}}

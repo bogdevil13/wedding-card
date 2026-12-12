@@ -34,7 +34,7 @@ src/
   partials/
     svg-sprites.html      shared SVG symbols: monogram (#mono), divider (#dvd), petal (#pt)
     gate.html             opening palace doors + monogram
-    nav.html              fixed home (logo) button + music toggle
+    nav.html              fixed home (logo) button + music toggle + <audio> (assets/music/sample1.mp3)
     footer.html           sign-off
   styles/
     tokens.css            colours + image variables (--i1..--i4)
@@ -78,7 +78,7 @@ src/
 
 Every `.pg` element is one full-screen page with an `id`; the document scroll-snaps page by page (`base.css`).
 Pages: `#home`, `#welcome`, then one per function, id = slug of its name (`#ganesh-pooja`, `#turmeric-tales`, `#mandap-mamera`, `#bollywood-night`, `#the-ring-affair`, `#the-baraat`, `#vow-wow`, `#vibe-after-vows`).
-`navigation.js` keeps the URL hash in sync with the page in view, scrolls on `hashchange`, and skips the gate for any valid hash. No hash (`index.html`) = closed gate with scrolling locked; opening it goes to `#home`, and Back returns to the gate.
+`navigation.js` keeps the URL hash in sync with the page in view, scrolls on `hashchange`, and skips the gate for any valid hash. No hash (`index.html`) = closed gate with scrolling locked; a tap, scroll/swipe forward or ↓/Space/Enter opens it and goes to `#home`, and Back returns to the gate. On every other page a tap (outside buttons) or a scroll moves forward one page.
 
 ## Design
 
@@ -94,4 +94,4 @@ v2 not yet reviewed by the client or visually verified in a browser. From `docs/
 3. Add real venues and any extra functions.
 4. Add photo/video gallery and per-function illustrations.
 5. Add subtle parallax, mandap reveal, diya/bell micro-animations.
-6. Swap synth music for a licensed instrumental track if supplied.
+6. Music: replace `src/assets/music/sample1.mp3` with the final licensed track.
