@@ -1,0 +1,93 @@
+PROJECT HANDOFF: RAM & MEDHA WEDDING INVITATION WEBSITE
+=========================================================
+
+1. WHAT THIS IS
+A single-file, self-contained HTML wedding invitation site for Ram & Medha.
+Celebrations: 30 and 31 January 2027 (30 Jan 2027 is a Saturday, 31 Jan a Sunday).
+Published as a Claude artifact (hosted page):
+https://claude.ai/artifact/1yDPEydFw8YEujmLbSmwWS
+Source file: /mnt/user-data/outputs/ram-medha.html (about 413 KB; four reference images are embedded as base64 JPEGs inside CSS variables).
+Build template (placeholders __I1__..__I4__, __DATA__, __MUSIC__): /home/claude/t.html (may not persist between sessions).
+
+2. CLIENT BRIEF (SUMMARY)
+- Magical, royal, dreamy Indian wedding invitation; traditional yet modern; NOT a typical AI/template wedding site.
+- Opening screen with animated R & M monogram, instruction text "An invitation awaits you". Clicking opens palace doors to the homepage. Logo stays as a home button everywhere.
+- Homepage: "Together with our families / Ram & Medha / joyfully invite you to celebrate the beginning of their forever", extra warm and playful lines, prominent dates, animated countdown.
+- Itinerary as a storybook (not boring rectangular cards): two days, each with its own look; each function has name, time, four-line playful description, venue where provided.
+- Animations: falling petals, golden particles, glow, parallax, reveals. Smooth, cinematic, not distracting.
+- Optional soft instrumental music with a visible toggle, never autoplay.
+- Mobile-first responsive, fast, all text/dates/times easy to edit, easy to add own photos/videos.
+
+3. CLIENT FEEDBACK AFTER FIRST VERSION
+First version (dark maroon theme, emoji icons, accordion list) was rejected. Client wants:
+- Much LIGHTER theme and background, following the 5 reference images they uploaded.
+- Better fonts, colour combination and overall aesthetics.
+- A better logo.
+- Better flower combinations and animations.
+- A better-presented two-day itinerary ("something amazing").
+The current version (v2) is the response to this feedback. Client has not yet reviewed v2.
+
+4. REFERENCE IMAGES (USER UPLOADS, /mnt/user-data/uploads/)
+- e73b6c23...png : ivory paper, gold Mughal arch, mandala, pink lotuses. Used as gate/door artwork and Day 1 card backgrounds.
+- 0f06b500...png : jasmine garlands, brass diyas, banana leaves, elephant figurine, lotuses. Used as hero background.
+- 74b992b5...png : Ganesh, Om, temple, Varanasi ghats, diya (warm watercolour). Used for the "Welcome to our story" section.
+- 9bbd1f49...png : cream paper, maroon chiffon with gold border, jhumkas, gypsophila, petals. Used as Day 2 card backgrounds.
+- 83d8100d...png : client's sample logo: black Devanagari "रा"/"मा" style lettering with a line-drawn lotus, "RAM & MEDHA" below. Used only as inspiration; logo was redrawn in SVG.
+Images were resized to max 760px wide JPEG (quality 72) and embedded as data URIs.
+
+5. CURRENT DESIGN (V2)
+Palette: ivory #fbf3e4, cream overlay rgb(253,248,238), ink #5a3a32, gold #b08d4f, blush rose #e2a0a4 / petal #f4bfc0, maroon #7a1f33 (accent only), sage #7d8f62. Light only; no dark mode (client asked for light).
+Fonts (Google Fonts): Pinyon Script (names, titles), Cormorant Garamond (body), Cinzel (small caps labels), Tiro Devanagari Hindi (Devanagari). Fallbacks set.
+Sections, top to bottom:
+a) Gate: full-screen. Lotus-arch image is split into two door halves; centered SVG monogram (gold Mughal double arch, Devanagari "रा" and "मे", pink five-petal lotus between, "RAM & MEDHA" text) with rise-in and glow animation and "An invitation awaits you". Click slides the doors apart (about 2.1s), then the gate is removed.
+b) Fixed nav: small logo button (scrolls to top = home) and a "MUSIC OFF/ON" pill toggle.
+c) Hero: jasmine/diya image with slow Ken Burns zoom, cream radial overlay, shimmering gradient names "Ram & Medha", invitation lines, gold diamond divider, date "30th & 31st JANUARY 2027", live countdown (Days/Hours/Mins/Secs) in arch-shaped tiles. Elements fade in sequentially after doors open.
+d) Welcome section: Ganesh/Om watercolour background with "With love in our hearts and blessings all around..." copy.
+e) Itinerary ("Page by Page"): two calendar tiles (30 Saturday, 31 Sunday) switch the day with a slide/turn animation. Below, a horizontal scroll-snap carousel of arched "storybook page" cards (Day 1 on lotus-arch background, Day 2 on maroon chiffon background). Each card: pastel arch medallion with a large Devanagari title word, time, script title, subtitle, divider, four italic welcome lines, venue line. Text fades in as each card scrolls into view. Prev/next buttons and page dots.
+f) Footer sign-off.
+Global ambience: about 20 falling petals (gradient, rotating), about 22 twinkling gold sparkles. prefers-reduced-motion disables animations.
+Music: Web Audio API soft drone (130.8 Hz + 196 Hz) plus random pentatonic bell notes, low gain 0.05, starts only when the user toggles it.
+
+6. EDITING (ALL IN ONE PLACE)
+In the <script> block, between "// ===== EDIT HERE" and "// ====": 
+- TARGET = "2027-01-30T10:00:00+05:30" (countdown target).
+- DAYS = array of two days {t: day title, m: mood line, e: [events]}.
+- Each event: n (name), s (subtitle), tm (time), v (venue, optional), i (old emoji, now unused), h (pastel accent colour for medallion), l (array of four welcome lines).
+- Devanagari medallion words are a separate array DV (in event order) and calendar tile labels are WD.
+Hero/welcome copy is plain HTML in the body.
+
+7. CONTENT (EVENTS)
+Day 1, 30 January 2027:
+ 1. Ganesh Pooja, "Welcoming the Divine", 10:00 AM, venue Kanhaiya Kunj Parisar (word: गणेश पूजा)
+ 2. Turmeric Tales, "Haldi Hues", 11:00 AM (हल्दी)
+ 3. Mandap & Mamera, "A Promise Wrapped in Traditions", 4:00 PM (मंडप · मामेरा)
+ 4. Bollywood Night, "Sangeet", 7:00 PM (संगीत)
+Day 2, 31 January 2027:
+ 1. The Ring Affair, "Sabha / Engagement", 11:00 AM (सगाई)
+ 2. The Baraat, "Here Comes the Celebration!", 5:00 PM (बारात)
+ 3. Vow & Wow, "Lagan & Phere", 6:00 PM (लग्न · फेरे)
+ 4. Vibe After Vows, "Reception", 8:30 PM (स्वागत)
+Only Ganesh Pooja has a venue; others show "Venue to be shared soon". Each has four original playful/poetic welcome lines in the DAYS data.
+
+8. KNOWN LIMITATIONS / NOT YET DONE
+- v2 was not visually verified in a browser (no screenshot or render check was run). Check logo layout (letters vs. lotus overlap), hero text fit on small phones (around 360px width), and card heights.
+- Logo is an SVG recreation, not the client's sample artwork.
+- No custom per-function illustrations (only Devanagari medallions); no mandap-reveal or true parallax; no diya/bell animations yet.
+- Music is synthesized, not a real instrumental track.
+- No client photos or videos integrated yet (needs an easy slot, e.g. a gallery or hero media block).
+- Remaining venues unknown. Client name spelling/dates are as supplied.
+- Mobile-first but only reasoned about, not tested.
+
+9. PUBLISHING NOTES
+- Page is a Claude hosted artifact: one HTML file, external scripts not used; only Google Fonts stylesheet is external.
+- To update: edit the HTML and republish with the artifact URL above, or use the Artifact tool's "edit" action with old_str/new_str pairs for small changes.
+- Keep the <meta name="claude:search"> tag accurate after edits.
+- No localStorage, alert or print dependencies.
+
+10. SUGGESTED NEXT STEPS
+1. Screenshot test on mobile and desktop; fix any overlap or overflow.
+2. Collect client feedback on logo, palette and itinerary cards.
+3. Add real venues and any extra functions.
+4. Add photo/video gallery slot and per-function illustrations (lotus, diya, dhol, rings, horse, fire, glasses).
+5. Add subtle parallax, a mandap reveal and diya/bell micro-animations.
+6. Swap synth music for a licensed instrumental file if the client supplies one.
