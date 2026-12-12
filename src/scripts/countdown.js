@@ -1,0 +1,1 @@
+const cd=$("#cd");function tick(){let d=Math.max(0,new Date(TARGET)-Date.now());cd.innerHTML=[["Days",864e5],["Hours",36e5],["Mins",6e4],["Secs",1e3]].map(([n,v])=>{let x=Math.floor(d/v);d-=x*v;return`<div><b>${String(x).padStart(2,"0")}</b><span>${n.toUpperCase()}</span></div>`}).join("")}tick();setInterval(tick,1000);

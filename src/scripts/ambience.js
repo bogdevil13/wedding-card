@@ -1,0 +1,3 @@
+const cols=["#f4bfc0","#f7d6c4","#e8a0b0","#f2c9a0","#d9b46a"];
+for(let i=0;i<20;i++){const p=document.createElement("i");p.className="p";const s=9+Math.random()*10;p.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s*1.3}px;background:linear-gradient(135deg,${cols[i%5]},#fff6);opacity:.75;animation-duration:${10+Math.random()*10}s;animation-delay:${-Math.random()*18}s`;document.body.appendChild(p)}
+for(let i=0;i<22;i++){const s=document.createElement("i");s.className="sp";s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-delay:${-Math.random()*4}s`;document.body.appendChild(s)}

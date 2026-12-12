@@ -1,0 +1,1 @@
+g.onclick=()=>{if(g.classList.contains("open"))return;g.classList.add("open");setTimeout(()=>g.classList.add("gone"),2300);document.querySelectorAll("#top .rv").forEach((e,i)=>setTimeout(()=>e.classList.add("on"),1000+i*260))};

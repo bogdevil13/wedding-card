@@ -1,34 +1,89 @@
 # Ram & Medha – Wedding Invitation
 
-Single-file, self-contained HTML wedding invitation for Ram & Medha.
+Single-page wedding invitation for Ram & Medha.
 Celebrations: **Saturday 30 & Sunday 31 January 2027**.
 
-- `index.html` – the site (v2, light ivory/gold theme). Reference images are embedded as base64 JPEGs in CSS variables; the only external resource is the Google Fonts stylesheet.
-- `docs/HANDOFF.txt` – full project handoff: client brief, feedback on v1, design system, content, known limitations and next steps.
+The published page is **one self-contained HTML file** (images embedded, only Google Fonts loaded from outside).
+For editing, it is split into small source files under `src/`; `build.py` stitches them back into that one file.
 
 Published artifact: https://claude.ai/artifact/1yDPEydFw8YEujmLbSmwWS
+Full project background: [docs/HANDOFF.txt](docs/HANDOFF.txt) (brief, client feedback, design, content, known gaps).
 
-## Run locally
+## Build
 
-Open `index.html` in a browser, or serve the folder:
+Needs Python 3 (standard library only).
 
 ```sh
-python3 -m http.server 8000
-# then visit http://localhost:8000
+python3 build.py                     # -> dist/index.html (the single-file page)
+python3 build.py --out ram-medha.html
+python3 build.py --check some.html   # exit 1 if the build differs from some.html
 ```
+
+Open `dist/index.html` in a browser, or serve it: `python3 -m http.server -d dist 8000`.
+`dist/` is not committed; rebuild it whenever you change `src/`.
+
+## Source layout
+
+```
+src/
+  index.html              page shell: <head>, and the include order for everything below
+  pages/                  top-level screens (future #routes)
+    home.html             hero: names, invitation lines, date, countdown   (id="top")
+    welcome.html          "Welcome to our story" blessing section
+    itinerary.html        "Page by Page" day tiles + card rail             (id="plan")
+  partials/
+    svg-sprites.html      shared SVG symbols: monogram (#mono), divider (#dvd), petal (#pt)
+    gate.html             opening palace doors + monogram
+    nav.html              fixed home (logo) button + music toggle
+    footer.html           sign-off
+  styles/
+    tokens.css            colours + image variables (--i1..--i4)
+    base.css              reset, body type, utility classes (.dv .sc .lb .it .gn)
+    gate.css  nav.css  hero-welcome.css  reveal.css  itinerary.css  footer.css
+    ambience.css          falling petals + sparkles
+    animations.css        @keyframes and prefers-reduced-motion
+  scripts/
+    core.js               $() helper and gate element
+    content.js            ALL EDITABLE CONTENT: countdown target, days, functions
+    gate.js  navigation.js  countdown.js  reveal.js  itinerary.js  ambience.js  music.js
+  assets/images/
+    lotus-arch.jpg        gate doors + Day 1 cards        (--i1)
+    jasmine-diyas.jpg     hero background                 (--i2)
+    ganesh-ghats.jpg      welcome background              (--i3)
+    maroon-chiffon.jpg    Day 2 cards                     (--i4)
+```
+
+### Include rules
+
+- A line containing only an include directive is replaced by that file:
+  `<!-- @include pages/home.html -->`, `/* @include styles/base.css */`, `// @include scripts/music.js`.
+  Paths are relative to the file holding the directive; included files may include others.
+- Output order = include order in `src/index.html`. CSS cascade and JS execution follow it.
+  All scripts share one `<script>` block, so `core.js` and `content.js` must come first.
+- Local files referenced by `url(...)` in CSS, or `src=` / `poster=` in HTML, are embedded as base64.
+  Paths are relative to the referencing file. Missing files fail the build.
 
 ## Editing content
 
-All dates, days and functions live in one place inside the `<script>` block, between
-`// ===== EDIT HERE` and `// ====`:
+- **Dates, days, functions:** `src/scripts/content.js`
+  - `TARGET` – countdown target (`2027-01-30T10:00:00+05:30`).
+  - `DAYS` – two days `{ t: title, m: mood line, e: [events] }`. Each event: `n` name, `s` subtitle, `tm` time, `v` venue (optional), `h` medallion colour, `l` four welcome lines.
+  - `DV` – Devanagari medallion words (event order). `WD` – calendar tile labels.
+- **Hero / welcome copy:** `src/pages/home.html`, `src/pages/welcome.html`.
+- **Images:** replace a file in `src/assets/images/` (keep it ~760px wide, compressed JPEG), or point a variable in `tokens.css` at a new file.
+- **Adding photos:** drop them in `src/assets/images/` and use `<img src="../assets/images/x.jpg">` from a page; the build embeds them. Large media (videos) bloat the single file; the build flags assets over 2 MB.
+- Keep the `<meta name="claude:search">` description in `src/index.html` accurate.
 
-- `TARGET` – countdown target (`2027-01-30T10:00:00+05:30`).
-- `DAYS` – two days `{ t: title, m: mood line, e: [events] }`.
-  Each event: `n` name, `s` subtitle, `tm` time, `v` venue (optional), `h` medallion accent colour, `l` four welcome lines.
-- `DV` – Devanagari medallion words (in event order).
-- `WD` – calendar tile labels.
+## Future: #hash-addressable pages
 
-Hero and welcome copy is plain HTML in the body. Keep the `<meta name="claude:search">` tag accurate after edits.
+Structure is ready for it; nothing implemented yet. Plan:
+
+1. Every file in `src/pages/` gets a stable root `id` (`home`/`top`, `welcome`, `itinerary`/`plan`). `welcome.html` has none yet.
+2. Router in `src/scripts/navigation.js`: on load and `hashchange`, show or scroll to the matching page; the logo button sets `location.hash = "#home"`.
+3. Deep links should skip (or auto-open) the gate in `gate.js`.
+4. Optional sub-routes for the itinerary, e.g. `#day-1`, `#day-2`, driving `show(k)` in `itinerary.js`.
+
+Hash routes need no server, so the output stays one HTML file.
 
 ## Design
 
@@ -37,11 +92,11 @@ Fonts: Pinyon Script, Cormorant Garamond, Cinzel, Tiro Devanagari Hindi.
 
 ## Status / next steps
 
-v2 has not been reviewed by the client or visually verified in a browser. See section 8 and 10 of `docs/HANDOFF.txt`:
+v2 not yet reviewed by the client or visually verified in a browser. From `docs/HANDOFF.txt` §8 and §10:
 
 1. Screenshot test on mobile (~360px) and desktop; fix logo overlap, hero fit, card heights.
 2. Collect client feedback on logo, palette and itinerary cards.
 3. Add real venues and any extra functions.
-4. Add photo/video gallery slot and per-function illustrations.
+4. Add photo/video gallery and per-function illustrations.
 5. Add subtle parallax, mandap reveal, diya/bell micro-animations.
 6. Swap synth music for a licensed instrumental track if supplied.

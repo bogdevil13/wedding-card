@@ -2,3 +2,4 @@
 .cursor/
 *.swp
 node_modules/
+dist/
