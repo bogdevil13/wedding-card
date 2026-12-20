@@ -10,9 +10,9 @@ pages.forEach(p=>pio.observe(p));
 document.addEventListener("click",e=>{if(!g.classList.contains("gone")||e.target.closest("button,a"))return;const n=pages[pages.indexOf(cur)+1];n?n.scrollIntoView({behavior:"smooth"}):restart()});
 const restart=()=>{history.pushState(null,"",location.pathname+location.search);closeGate();armGate()};
 $("#up").onclick=()=>$("#home").scrollIntoView({behavior:"smooth"});
-// scrolling, swiping or ↓/PageDown/Space past the end of the last page loops back to / (ignores scroll momentum that carried onto it)
-const atEnd=()=>g.classList.contains("gone")&&cur==last&&Date.now()-landed>900&&innerHeight+scrollY>=document.documentElement.scrollHeight-4;
-function loop(){if(!atEnd())return;landed=Infinity;restart()}
-addEventListener("wheel",e=>e.deltaY>0&&loop(),{passive:true});
-let sy;addEventListener("touchstart",e=>sy=e.touches[0].clientY,{passive:true});addEventListener("touchend",e=>sy-e.changedTouches[0].clientY>30&&loop(),{passive:true});
-addEventListener("keydown",e=>["ArrowDown","PageDown"," "].includes(e.key)&&loop());
+// scrolling, swiping or ↓/PageDown/Space past the end of the last page loops back to / ; only a gesture that STARTS after landing on the last page counts (scroll momentum that carried onto it is ignored)
+const atEnd=()=>g.classList.contains("gone")&&cur==last&&innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+function loop(t){if(t<=landed||!atEnd())return;landed=Infinity;restart()}
+let gs=0,lw=0;addEventListener("wheel",e=>{const n=Date.now();if(n-lw>200)gs=n;lw=n;e.deltaY>0&&loop(gs)},{passive:true});
+let sy,st;addEventListener("touchstart",e=>{sy=e.touches[0].clientY;st=Date.now()},{passive:true});addEventListener("touchend",e=>sy-e.changedTouches[0].clientY>30&&loop(st),{passive:true});
+addEventListener("keydown",e=>["ArrowDown","PageDown"," "].includes(e.key)&&!e.repeat&&loop(Date.now()));

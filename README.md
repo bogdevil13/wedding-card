@@ -85,7 +85,7 @@ src/
 - **Dates, days, functions:** `src/scripts/content.js`
   - `VENUE` – shared venue `{ n: name, c: city, u: directions link }`, shown on every page.
   - `TARGET` – countdown target (`2027-01-30T10:00:00+05:30`).
-  - `DAYS` – two days `{ t: title, d: date shown on each page (30/01/2027), w: weekday, m: mood line, e: [events] }`. Each event: `n` name, `s` subtitle, `tm` time, `h` medallion colour, `l` four welcome lines.
+  - `DAYS` – two days `{ t: title, d: date shown on each page (30/01/2027), w: weekday, m: mood line, e: [events] }`. Each event: `id` (optional, fixes the #route), `n` name, `s` subtitle (empty = none), `tm` time, `h` medallion colour, `l` four welcome lines.
   - `DV` – Devanagari medallion words (event order).
 - **Hero / welcome copy:** `src/pages/home.html`, `src/pages/welcome.html`.
 - **Images:** replace a file in `src/assets/images/` (keep it ~760px wide, compressed JPEG), or point a variable in `tokens.css` at a new file.
@@ -95,10 +95,10 @@ src/
 ## Pages and #hash routes
 
 Every `.pg` element is one full-screen page with an `id`; the document scroll-snaps page by page (`base.css`).
-Pages: `#home`, `#welcome`, then one per function, id = slug of its name (`#ganesh-pooja`, `#haldi`, `#mandap-mamera`, `#sangeet`, `#sabha-engagement`, `#baraat`, `#phere`, `#reception`).
+Pages: `#home`, `#welcome`, then one per function, id = slug of its name, or the event's optional `id` field (`#ganesh-pooja`, `#haldi`, `#mandap-mamera`, `#sangeet`, `#sabha-engagement`, `#baraat`, `#phere`, `#reception`).
 `navigation.js` keeps the URL hash in sync with the page in view, scrolls on `hashchange`, and skips the gate for any valid hash. No hash (`index.html`) = closed gate with scrolling locked; a tap, scroll/swipe forward or ↓/Space/Enter opens it and goes to `#home`, and Back returns to the gate. On every other page a tap (outside buttons) or a scroll moves forward one page; after the last page, a tap or scrolling/swiping down (or ↓/PageDown/Space) loops back to `/` (the closed gate, which opens itself again after 3 s).
 
-Auto timers (`autoplay.js`): the closed gate opens itself after 3 s. On every page, the ring next to the music toggle fills one red quadrant every 3 s; at 12 s the page auto-advances exactly like a tap (the last page loops back to `/`). Any page change restarts the 12 s countdown. Clicking the ring pauses/resumes it (stays paused across pages until clicked again; shows a pause icon).
+Auto timers (`autoplay.js`): the closed gate opens itself after 7 s. On every page, the ring next to the music toggle fills one red quadrant every 3 s; at 12 s the page auto-advances exactly like a tap (the last page loops back to `/`). Any page change restarts the 12 s countdown. Clicking the ring pauses/resumes it (stays paused across pages until clicked again; shows a pause icon).
 
 ## Design
 
