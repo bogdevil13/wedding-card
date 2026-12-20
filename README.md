@@ -69,6 +69,7 @@ src/
     sangeet-bg.jpg        dark gold-bokeh background of the #sangeet page (fades to ivory at its top/bottom edges)
     phere-bg.jpg          background of the #phere page (frame at 1 s of the supplied phere.mp4)
     logo.jpg              Ram & Medha logo on the gate (blended into the doors with multiply)
+    haldi-bg.jpg          background of the #haldi page (yellow floral theme); its Hindi welcome lines use Tiro Devanagari Hindi
     ganesh.png mandap.png engagement.png baraat.png
                           gold line-art backdrops, one per page (faint, behind the card text); set via --m per page id at the end of itinerary.css
 ```
