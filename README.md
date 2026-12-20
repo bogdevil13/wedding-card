@@ -49,7 +49,7 @@ src/
     itinerary.html        mount point for one page per function           (id="pages")
   partials/
     svg-sprites.html      shared SVG symbols: monogram (#mono), divider (#dvd), petal (#pt)
-    gate.html             opening palace doors + monogram
+    gate.html             opening palace doors + logo image (assets/images/logo.jpg)
     nav.html              fixed back-to-top (↑) button + auto-advance ring + music toggle + <audio> (assets/music/sample1.mp3)
   styles/
     tokens.css            colours + image variables (--i1..--i4)
@@ -66,6 +66,7 @@ src/
     jasmine-diyas.jpg     hero background                 (--i2)
     ganesh-ghats.jpg      welcome background              (--i3)
     maroon-chiffon.jpg    Day 2 cards                     (--i4)
+    logo.jpg              Ram & Medha logo on the gate (blended into the doors with multiply)
     ganesh.png mandap.png engagement.png baraat.png
                           gold line-art backdrops, one per page (faint, behind the card text); set via --m per page id at the end of itinerary.css
 ```

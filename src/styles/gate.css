@@ -6,5 +6,5 @@ html.lock,html.lock body{overflow:hidden}
 #gate.open .l{transform:translateX(-100%)}#gate.open .r{transform:translateX(100%)}
 .gin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .6s;padding-bottom:6vh}
 #gate.open .gin{opacity:0}#gate.gone{display:none}
-.gin svg{width:min(62vw,270px);height:auto;animation:rise 2.6s both,glow 3.5s 2.6s ease-in-out infinite alternate}
+.gin img{width:min(92vw,460px);height:auto;margin-top:-4vh;mix-blend-mode:multiply;filter:brightness(1.1) contrast(1.05);-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent);animation:rise 2.6s both}
 .gin p{animation:fd 3s 1.8s both,pl 2.8s 4.5s infinite}
