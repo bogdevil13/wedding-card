@@ -8,5 +8,5 @@ Single-page wedding invitation for Ram & Medha. See README.md for layout, includ
 - Include order in `src/index.html` is the output order; keep `core.js` and `content.js` first.
 - Keep the output one self-contained HTML file: local assets only, referenced by relative path so the build embeds them.
 - Keep the `<meta name="claude:search">` description in `src/index.html` accurate.
-- One branch per change, with a short descriptive commit message. Netlify builds each push and posts a preview URL; `main` is the live site.
+- One branch per change, with a short descriptive commit message, merged via pull request. The GitHub Actions workflow builds every PR; merging to `main` deploys the live site (https://bogdevil13.github.io/wedding-card/).
 - Update README.md when the structure, routes or content locations change.
