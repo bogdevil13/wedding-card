@@ -1,10 +1,10 @@
 html.lock,html.lock body{overflow:hidden}
-#gate{position:fixed;inset:0;z-index:50;cursor:pointer;background:var(--bg);touch-action:none;overscroll-behavior:none}
+#gate{position:fixed;inset:0;overflow:hidden;z-index:50;cursor:pointer;background:var(--bg);touch-action:none;overscroll-behavior:none}
 .door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 2.1s cubic-bezier(.76,0,.24,1)}
 .door i{position:absolute;top:0;width:200%;height:100%;background:var(--i1) center/cover}
 .l{left:0;border-right:1px solid var(--gold)}.l i{left:0}.r{right:0;border-left:1px solid var(--gold)}.r i{right:0}
 #gate.open .l{transform:translateX(-100%)}#gate.open .r{transform:translateX(100%)}
 .gin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .6s;padding-bottom:6vh}
 #gate.open .gin{opacity:0}#gate.gone{display:none}
-.gin svg{width:min(62vw,270px);height:auto;animation:rise 2.6s both,glow 3.5s 2.6s ease-in-out infinite alternate}
+.gin img{width:min(150vw,100vh,820px);max-width:none;height:auto;margin-top:-6vh;mix-blend-mode:multiply;filter:brightness(1.1) contrast(1.05);-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent);animation:rise 2.6s both}
 .gin p{animation:fd 3s 1.8s both,pl 2.8s 4.5s infinite}

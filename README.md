@@ -49,7 +49,7 @@ src/
     itinerary.html        mount point for one page per function           (id="pages")
   partials/
     svg-sprites.html      shared SVG symbols: monogram (#mono), divider (#dvd), petal (#pt)
-    gate.html             opening palace doors + monogram
+    gate.html             opening palace doors + logo image (assets/images/logo.jpg)
     nav.html              fixed back-to-top (↑) button + auto-advance ring + music toggle + <audio> (assets/music/sample1.mp3)
   styles/
     tokens.css            colours + image variables (--i1..--i4)
@@ -66,6 +66,12 @@ src/
     jasmine-diyas.jpg     hero background                 (--i2)
     ganesh-ghats.jpg      welcome background              (--i3)
     maroon-chiffon.jpg    Day 2 cards                     (--i4)
+    sangeet-bg.jpg        dark gold-bokeh background of the #sangeet page (fades to ivory at its top/bottom edges)
+    phere-bg.jpg          background of the #phere page (frame at 1 s of the supplied phere.mp4)
+    logo.jpg              Ram & Medha logo on the gate (blended into the doors with multiply)
+    haldi-bg.jpg          background of the #haldi page (yellow floral theme); its Hindi welcome lines use Tiro Devanagari Hindi
+    ganesh.png mandap.png engagement.png baraat.png
+                          gold line-art backdrops, one per page (faint, behind the card text); set via --m per page id at the end of itinerary.css
 ```
 
 ### Include rules
@@ -83,7 +89,7 @@ src/
 - **Dates, days, functions:** `src/scripts/content.js`
   - `VENUE` – shared venue `{ n: name, c: city, u: directions link }`, shown on every page.
   - `TARGET` – countdown target (`2027-01-30T10:00:00+05:30`).
-  - `DAYS` – two days `{ t: title, d: date shown on each page (30/01/2027), w: weekday, m: mood line, e: [events] }`. Each event: `n` name, `s` subtitle, `tm` time, `h` medallion colour, `l` four welcome lines.
+  - `DAYS` – two days `{ t: title, d: date shown on each page (30/01/2027), w: weekday, m: mood line, e: [events] }`. Each event: `id` (optional, fixes the #route), `n` name, `s` subtitle (empty = none), `tm` time, `h` medallion colour, `l` four welcome lines.
   - `DV` – Devanagari medallion words (event order).
 - **Hero / welcome copy:** `src/pages/home.html`, `src/pages/welcome.html`.
 - **Images:** replace a file in `src/assets/images/` (keep it ~760px wide, compressed JPEG), or point a variable in `tokens.css` at a new file.
@@ -93,15 +99,15 @@ src/
 ## Pages and #hash routes
 
 Every `.pg` element is one full-screen page with an `id`; the document scroll-snaps page by page (`base.css`).
-Pages: `#home`, `#welcome`, then one per function, id = slug of its name (`#ganesh-pooja`, `#turmeric-tales`, `#mandap-mamera`, `#bollywood-night`, `#the-ring-affair`, `#the-baraat`, `#vow-wow`, `#vibe-after-vows`).
-`navigation.js` keeps the URL hash in sync with the page in view, scrolls on `hashchange`, and skips the gate for any valid hash. No hash (`index.html`) = closed gate with scrolling locked; a tap, scroll/swipe forward or ↓/Space/Enter opens it and goes to `#home`, and Back returns to the gate. On every other page a tap (outside buttons) or a scroll moves forward one page; after the last page, a tap or scrolling/swiping down (or ↓/PageDown/Space) loops back to `#home`.
+Pages: `#home`, `#welcome`, then one per function, id = slug of its name, or the event's optional `id` field (`#ganesh-pooja`, `#haldi`, `#mandap-mamera`, `#sangeet`, `#sabha-engagement`, `#baraat`, `#phere`, `#reception`).
+`navigation.js` keeps the URL hash in sync with the page in view, scrolls on `hashchange`, and skips the gate for any valid hash. No hash (`index.html`) = closed gate with scrolling locked; a tap, scroll/swipe forward or ↓/Space/Enter opens it and goes to `#home`, and Back returns to the gate. On every other page a tap (outside buttons) or a scroll moves forward one page; after the last page, a tap or scrolling/swiping down (or ↓/PageDown/Space) loops back to `/` (the closed gate, which opens itself again after 3 s).
 
-Auto timers (`autoplay.js`): the closed gate opens itself after 3 s. On every page, the ring next to the music toggle fills one red quadrant every 3 s; at 12 s the page auto-advances exactly like a tap (the last page loops to `#home`). Any page change restarts the 12 s countdown.
+Auto timers (`autoplay.js`): the closed gate opens itself after 7 s. On every page, the ring next to the music toggle fills one red quadrant every 3 s; at 12 s the page auto-advances exactly like a tap (the last page loops back to `/`). Any page change restarts the 12 s countdown. Clicking the ring pauses/resumes it (stays paused across pages until clicked again; shows a pause icon).
 
 ## Design
 
 Palette: ivory `#fbf3e4`, ink `#5a3a32`, gold `#b08d4f`, rose `#e2a0a4` / petal `#f4bfc0`, maroon `#7a1f33` (accent), sage `#7d8f62`. Light only.
-Fonts: Pinyon Script, Cormorant Garamond, Cinzel, Tiro Devanagari Hindi.
+Fonts: Pinyon Script, Cormorant Garamond, Cinzel, Tiro Devanagari Hindi (Google Fonts, loaded from outside). Event headings use Ananda Namaste, embedded from `src/assets/fonts/ananda-namaste.ttf` (@font-face in `itinerary.css`), falling back to Pinyon Script.
 
 ## Status / next steps
 
