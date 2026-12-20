@@ -66,6 +66,7 @@ src/
     jasmine-diyas.jpg     hero background                 (--i2)
     ganesh-ghats.jpg      welcome background              (--i3)
     maroon-chiffon.jpg    Day 2 cards                     (--i4)
+    ganesh.png            gold line-art Ganesh, faint backdrop of the #ganesh-pooja card
 ```
 
 ### Include rules
