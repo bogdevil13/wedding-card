@@ -27,3 +27,6 @@
 #sangeet .card .it,#sangeet .card .dt,#sangeet .card .vn>.lb{color:#e2c27a!important}
 #sangeet .ln p{color:#efe2c6}
 #sangeet .dir{color:#f1dba2;border-color:#c9a45c}
+#phere{background:url("../assets/images/phere-bg.jpg") center top/cover #f6efe0}
+#phere .card{background:rgba(252,247,236,.74);box-shadow:0 10px 34px #7a1f3322}
+#phere .card::before{display:none}
