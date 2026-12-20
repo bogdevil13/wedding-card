@@ -66,6 +66,7 @@ src/
     jasmine-diyas.jpg     hero background                 (--i2)
     ganesh-ghats.jpg      welcome background              (--i3)
     maroon-chiffon.jpg    Day 2 cards                     (--i4)
+    sangeet-bg.jpg        dark gold-bokeh background of the #sangeet page (fades to ivory at its top/bottom edges)
     logo.jpg              Ram & Medha logo on the gate (blended into the doors with multiply)
     ganesh.png mandap.png engagement.png baraat.png
                           gold line-art backdrops, one per page (faint, behind the card text); set via --m per page id at the end of itinerary.css

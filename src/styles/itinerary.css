@@ -17,3 +17,6 @@
 #mandap-mamera{--m:url("../assets/images/mandap.png")}
 #sabha-engagement{--m:url("../assets/images/engagement.png")}
 #baraat{--m:url("../assets/images/baraat.png")}
+#sangeet{background:linear-gradient(var(--bg),rgba(251,243,228,0) 16%,rgba(251,243,228,0) 84%,var(--bg)),url("../assets/images/sangeet-bg.jpg") center/cover #000}
+#sangeet .day{color:#f1dba2;text-shadow:0 0 10px #000}
+#sangeet .card{box-shadow:0 0 46px #e2c27a55,0 18px 40px #0008}
