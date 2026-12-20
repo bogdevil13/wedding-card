@@ -24,6 +24,6 @@
 #sangeet .card::before{display:none}
 #sangeet .med{background:radial-gradient(rgba(226,194,122,.28),rgba(20,14,12,.7));color:#f1dba2;border-color:#c9a45c}
 #sangeet .card h3,#sangeet .card .tm{color:#f1dba2}
-#sangeet .card .it,#sangeet .card .dt,#sangeet .card .vn .lb{color:#e2c27a!important}
+#sangeet .card .it,#sangeet .card .dt,#sangeet .card .vn>.lb{color:#e2c27a!important}
 #sangeet .ln p{color:#efe2c6}
 #sangeet .dir{color:#f1dba2;border-color:#c9a45c}
