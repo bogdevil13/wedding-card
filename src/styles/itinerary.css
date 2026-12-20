@@ -20,3 +20,10 @@
 #sangeet{background:linear-gradient(var(--bg),rgba(251,243,228,0) 16%,rgba(251,243,228,0) 84%,var(--bg)),url("../assets/images/sangeet-bg.jpg") center/cover #000}
 #sangeet .day{color:#f1dba2;text-shadow:0 0 10px #000}
 #sangeet .card{box-shadow:0 0 46px #e2c27a55,0 18px 40px #0008}
+#sangeet .card{background:rgba(9,7,6,.78);box-shadow:0 0 46px #e2c27a40,0 18px 40px #000a;border-color:#c9a45c}
+#sangeet .card::before{display:none}
+#sangeet .med{background:radial-gradient(rgba(226,194,122,.28),rgba(20,14,12,.7));color:#f1dba2;border-color:#c9a45c}
+#sangeet .card h3,#sangeet .card .tm{color:#f1dba2}
+#sangeet .card .it,#sangeet .card .dt,#sangeet .card .vn .lb{color:#e2c27a!important}
+#sangeet .ln p{color:#efe2c6}
+#sangeet .dir{color:#f1dba2;border-color:#c9a45c}
