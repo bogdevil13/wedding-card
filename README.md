@@ -50,7 +50,7 @@ src/
   partials/
     svg-sprites.html      shared SVG symbols: monogram (#mono), divider (#dvd), petal (#pt)
     gate.html             opening palace doors + monogram
-    nav.html              fixed home (logo) button + music toggle + <audio> (assets/music/sample1.mp3)
+    nav.html              fixed back-to-top (↑) button + music toggle + <audio> (assets/music/sample1.mp3)
   styles/
     tokens.css            colours + image variables (--i1..--i4)
     base.css              reset, body type, utility classes (.dv .sc .lb .it .gn)

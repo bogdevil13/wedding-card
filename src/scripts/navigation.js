@@ -8,4 +8,4 @@ const pio=new IntersectionObserver(a=>a.forEach(e=>{if(!e.isIntersecting)return;
 pages.forEach(p=>pio.observe(p));
 // a tap anywhere on a page (except buttons/links) moves forward one page, same as scrolling
 document.addEventListener("click",e=>{if(!g.classList.contains("gone")||e.target.closest("button,a"))return;pages[pages.indexOf(cur)+1]?.scrollIntoView({behavior:"smooth"})});
-$("#logo").onclick=()=>$("#home").scrollIntoView({behavior:"smooth"});
+$("#up").onclick=()=>$("#home").scrollIntoView({behavior:"smooth"});
