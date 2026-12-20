@@ -10,7 +10,7 @@ const DAYS=[
 {t:"Day 2 · 31 January 2027",d:"31/01/2027",w:"Sunday",m:"Rings, baraat & forever",e:[
 {id:"sabha-engagement",n:"The Ring Affair",s:"Sabha/Engagement",tm:"11:00 AM",i:"💍",h:"#f1dfc9",l:["A little sparkle, a quiet promise, and two hands meeting for the first time as forever.","Rings will be exchanged, and with them a hundred unspoken vows.","The gentlest, dreamiest start to our wedding day.","Come witness the moment love puts a ring on it."]},
 {n:"Baraat",s:"",tm:"5:00 PM",i:"🐎",h:"#f9d7b0",l:["Dhol beats, dancing feet and the groom’s grand entrance!","Aunties will dance, uncles will surprise us, and the road will turn into a party.","He’s coming in style, and he’s bringing everybody along.","Put on your dancing shoes — the baraat waits for no one!"]},
-{n:"Phere",s:"Sacred Vows",tm:"6:00 PM",i:"🔥",h:"#f0c0b8",l:["Around the sacred fire, seven steps become seven promises.","Two souls, two families, one lifetime of togetherness.","With every phera, we vow to walk, laugh and grow side by side.","Be our witness, and bless our beginning with your love."]},
+{id:"phere",n:"Sacred Vows",s:"Phere",tm:"6:00 PM",i:"🔥",h:"#f0c0b8",l:["Around the sacred fire, seven steps become seven promises.","Two souls, two families, one lifetime of togetherness.","With every phera, we vow to walk, laugh and grow side by side.","Be our witness, and bless our beginning with your love."]},
 {n:"Reception",s:"Vibe After Vows",tm:"8:30 PM",i:"🥂",h:"#e3dcc0",l:["The vows are done, the newlyweds are ready to celebrate!","Toast with us, feast with us and dance under the stars.","A night of laughter, good food and memories to treasure.","Let’s end the celebrations on a magical, happy and unforgettable note."]}]}];
 
 // ===============================================
