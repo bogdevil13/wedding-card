@@ -1,11 +1,17 @@
 // #hash routing: every .pg is a page; no hash = closed gate; the URL hash follows the page in view
 history.scrollRestoration="manual";
-const pages=[...document.querySelectorAll(".pg")];let cur=pages[0];
+const pages=[...document.querySelectorAll(".pg")],last=pages.at(-1);let cur=pages[0],landed=0;
 const page=()=>{const p=document.getElementById(decodeURIComponent(location.hash.slice(1)));return p&&p.classList.contains("pg")?p:null};
 function route(behavior){const p=page();if(!p)return closeGate();openGate(true);p.scrollIntoView({behavior})}
 route("instant");addEventListener("hashchange",()=>route("smooth"));
-const pio=new IntersectionObserver(a=>a.forEach(e=>{if(!e.isIntersecting)return;cur=e.target;g.classList.contains("open")&&location.hash!="#"+cur.id&&history.replaceState(null,"","#"+cur.id)}),{rootMargin:"-50% 0px -50% 0px"});
+const pio=new IntersectionObserver(a=>a.forEach(e=>{if(!e.isIntersecting)return;cur=e.target;if(cur==last)landed=Date.now();g.classList.contains("open")&&location.hash!="#"+cur.id&&history.replaceState(null,"","#"+cur.id)}),{rootMargin:"-50% 0px -50% 0px"});
 pages.forEach(p=>pio.observe(p));
-// a tap anywhere on a page (except buttons/links) moves forward one page, same as scrolling
-document.addEventListener("click",e=>{if(!g.classList.contains("gone")||e.target.closest("button,a"))return;pages[pages.indexOf(cur)+1]?.scrollIntoView({behavior:"smooth"})});
+// a tap anywhere on a page (except buttons/links) moves forward one page, same as scrolling; after the last page it loops to #home
+document.addEventListener("click",e=>{if(!g.classList.contains("gone")||e.target.closest("button,a"))return;(pages[pages.indexOf(cur)+1]||$("#home")).scrollIntoView({behavior:"smooth"})});
 $("#up").onclick=()=>$("#home").scrollIntoView({behavior:"smooth"});
+// scrolling, swiping or ↓/PageDown/Space past the end of the last page loops to #home (ignores scroll momentum that carried onto it)
+const atEnd=()=>g.classList.contains("gone")&&cur==last&&Date.now()-landed>900&&innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+function loop(){if(!atEnd())return;landed=Infinity;$("#home").scrollIntoView({behavior:"smooth"})}
+addEventListener("wheel",e=>e.deltaY>0&&loop(),{passive:true});
+let sy;addEventListener("touchstart",e=>sy=e.touches[0].clientY,{passive:true});addEventListener("touchend",e=>sy-e.changedTouches[0].clientY>30&&loop(),{passive:true});
+addEventListener("keydown",e=>["ArrowDown","PageDown"," "].includes(e.key)&&loop());

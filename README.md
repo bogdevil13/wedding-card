@@ -93,7 +93,7 @@ src/
 
 Every `.pg` element is one full-screen page with an `id`; the document scroll-snaps page by page (`base.css`).
 Pages: `#home`, `#welcome`, then one per function, id = slug of its name (`#ganesh-pooja`, `#turmeric-tales`, `#mandap-mamera`, `#bollywood-night`, `#the-ring-affair`, `#the-baraat`, `#vow-wow`, `#vibe-after-vows`).
-`navigation.js` keeps the URL hash in sync with the page in view, scrolls on `hashchange`, and skips the gate for any valid hash. No hash (`index.html`) = closed gate with scrolling locked; a tap, scroll/swipe forward or ↓/Space/Enter opens it and goes to `#home`, and Back returns to the gate. On every other page a tap (outside buttons) or a scroll moves forward one page.
+`navigation.js` keeps the URL hash in sync with the page in view, scrolls on `hashchange`, and skips the gate for any valid hash. No hash (`index.html`) = closed gate with scrolling locked; a tap, scroll/swipe forward or ↓/Space/Enter opens it and goes to `#home`, and Back returns to the gate. On every other page a tap (outside buttons) or a scroll moves forward one page; after the last page, a tap or scrolling/swiping down (or ↓/PageDown/Space) loops back to `#home`.
 
 ## Design
 
