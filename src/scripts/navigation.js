@@ -7,5 +7,5 @@ route("instant");addEventListener("hashchange",()=>route("smooth"));
 const pio=new IntersectionObserver(a=>a.forEach(e=>{if(!e.isIntersecting)return;cur=e.target;g.classList.contains("open")&&location.hash!="#"+cur.id&&history.replaceState(null,"","#"+cur.id)}),{rootMargin:"-50% 0px -50% 0px"});
 pages.forEach(p=>pio.observe(p));
 // a tap anywhere on a page (except buttons/links) moves forward one page, same as scrolling
-document.addEventListener("click",e=>{if(!g.classList.contains("gone")||e.target.closest("button,a"))return;(pages[pages.indexOf(cur)+1]||$("footer")).scrollIntoView({behavior:"smooth"})});
+document.addEventListener("click",e=>{if(!g.classList.contains("gone")||e.target.closest("button,a"))return;pages[pages.indexOf(cur)+1]?.scrollIntoView({behavior:"smooth"})});
 $("#logo").onclick=()=>$("#home").scrollIntoView({behavior:"smooth"});
