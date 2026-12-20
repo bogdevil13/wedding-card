@@ -22,14 +22,19 @@ python3 build.py --check some.html   # exit 1 if the build differs from some.htm
 Open `dist/index.html` in a browser, or serve it: `python3 -m http.server -d dist 8000`.
 `dist/` is not committed; rebuild it whenever you change `src/`.
 
-## Hosting (Netlify)
+## Hosting (GitHub Pages)
 
-Repo: https://github.com/bogdevil13 (GitHub). Netlify builds every push using `netlify.toml`:
-build command `python3 build.py`, publish directory `dist`.
+Repo: https://github.com/bogdevil13/wedding-card
+Live site: https://bogdevil13.github.io/wedding-card/
 
-- `main` = live site.
-- Pull requests get a Deploy Preview URL; other branches get `<branch>--<site>.netlify.app` when branch deploys are on.
-- Every deploy keeps its own permalink and can be republished (rolled back) from the Netlify dashboard.
+`.github/workflows/pages.yml` runs `python3 build.py` and publishes `dist/`:
+
+- Push to `main` = build + deploy to the live site.
+- Pull requests = build only (fails the check if the build breaks); no preview URL.
+- Re-run manually from the Actions tab ("Run workflow").
+- Custom domain later: repo Settings → Pages → Custom domain, then point DNS at GitHub Pages.
+
+`netlify.toml` is kept for a possible move to Netlify (adds per-branch preview URLs).
 
 Changes from a phone: Claude Code on the web / Claude mobile app, connected to the GitHub repo. Rules for those sessions are in `CLAUDE.md`.
 
