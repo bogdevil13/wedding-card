@@ -1,6 +1,8 @@
 @property --fill{syntax:"<angle>";inherits:false;initial-value:0deg}
 nav .rt{display:flex;align-items:center;gap:10px}
-#ring{width:20px;height:20px;margin-top:6px;border-radius:50%;border:1px solid var(--gold);background:conic-gradient(#c1121f var(--fill),transparent 0);position:relative;visibility:hidden}
+#ring{width:20px;height:20px;margin-top:6px;border-radius:50%;border:1px solid var(--gold);background:conic-gradient(#c1121f var(--fill),transparent 0);position:relative;visibility:hidden;cursor:pointer}
+#ring::before{content:"";position:absolute;inset:-12px}
 #ring::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(var(--gold),var(--gold)) center/1px 100% no-repeat,linear-gradient(var(--gold),var(--gold)) center/100% 1px no-repeat;opacity:.5}
 #ring.run{visibility:visible;animation:fill 12s linear both}
 @keyframes fill{to{--fill:360deg}}
+#ring.paused{animation-play-state:paused}#ring.paused::after{background:linear-gradient(var(--mar),var(--mar)) 5px 50%/3px 8px no-repeat,linear-gradient(var(--mar),var(--mar)) 10px 50%/3px 8px no-repeat;opacity:1}
