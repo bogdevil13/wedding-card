@@ -66,7 +66,8 @@ src/
     jasmine-diyas.jpg     hero background                 (--i2)
     ganesh-ghats.jpg      welcome background              (--i3)
     maroon-chiffon.jpg    Day 2 cards                     (--i4)
-    ganesh.png            gold line-art Ganesh, faint backdrop of the #ganesh-pooja card
+    ganesh.png mandap.png engagement.png baraat.png
+                          gold line-art backdrops, one per page (faint, behind the card text); set via --m per page id at the end of itinerary.css
 ```
 
 ### Include rules
