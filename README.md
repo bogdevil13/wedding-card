@@ -101,7 +101,7 @@ Auto timers (`autoplay.js`): the closed gate opens itself after 3 s. On every pa
 ## Design
 
 Palette: ivory `#fbf3e4`, ink `#5a3a32`, gold `#b08d4f`, rose `#e2a0a4` / petal `#f4bfc0`, maroon `#7a1f33` (accent), sage `#7d8f62`. Light only.
-Fonts: Pinyon Script, Cormorant Garamond, Cinzel, Tiro Devanagari Hindi.
+Fonts: Pinyon Script, Cormorant Garamond, Cinzel, Tiro Devanagari Hindi (Google Fonts, loaded from outside). Event headings use Ananda Namaste, embedded from `src/assets/fonts/ananda-namaste.ttf` (@font-face in `itinerary.css`), falling back to Pinyon Script.
 
 ## Status / next steps
 
