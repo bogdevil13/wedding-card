@@ -93,7 +93,7 @@ src/
 ## Pages and #hash routes
 
 Every `.pg` element is one full-screen page with an `id`; the document scroll-snaps page by page (`base.css`).
-Pages: `#home`, `#welcome`, then one per function, id = slug of its name (`#ganesh-pooja`, `#turmeric-tales`, `#mandap-mamera`, `#bollywood-night`, `#the-ring-affair`, `#the-baraat`, `#vow-wow`, `#vibe-after-vows`).
+Pages: `#home`, `#welcome`, then one per function, id = slug of its name (`#ganesh-pooja`, `#haldi`, `#mandap-mamera`, `#sangeet`, `#sabha-engagement`, `#baraat`, `#phere`, `#reception`).
 `navigation.js` keeps the URL hash in sync with the page in view, scrolls on `hashchange`, and skips the gate for any valid hash. No hash (`index.html`) = closed gate with scrolling locked; a tap, scroll/swipe forward or ↓/Space/Enter opens it and goes to `#home`, and Back returns to the gate. On every other page a tap (outside buttons) or a scroll moves forward one page; after the last page, a tap or scrolling/swiping down (or ↓/PageDown/Space) loops back to `#home`.
 
 Auto timers (`autoplay.js`): the closed gate opens itself after 3 s. On every page, the ring next to the music toggle fills one red quadrant every 3 s; at 12 s the page auto-advances exactly like a tap (the last page loops to `#home`). Any page change restarts the 12 s countdown.
