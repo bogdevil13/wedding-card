@@ -81,8 +81,9 @@ src/
 ## Editing content
 
 - **Dates, days, functions:** `src/scripts/content.js`
+  - `VENUE` – shared venue `{ n: name, c: city, u: directions link }`, shown on every page.
   - `TARGET` – countdown target (`2027-01-30T10:00:00+05:30`).
-  - `DAYS` – two days `{ t: title, m: mood line, e: [events] }`. Each event: `n` name, `s` subtitle, `tm` time, `v` venue (optional), `h` medallion colour, `l` four welcome lines.
+  - `DAYS` – two days `{ t: title, d: date shown on each page (30/01/2027), w: weekday, m: mood line, e: [events] }`. Each event: `n` name, `s` subtitle, `tm` time, `h` medallion colour, `l` four welcome lines.
   - `DV` – Devanagari medallion words (event order).
 - **Hero / welcome copy:** `src/pages/home.html`, `src/pages/welcome.html`.
 - **Images:** replace a file in `src/assets/images/` (keep it ~760px wide, compressed JPEG), or point a variable in `tokens.css` at a new file.
